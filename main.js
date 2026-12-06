@@ -1,6 +1,6 @@
 /* ==========================================================================
    Htet Aung Wai - Cybersecurity Portfolio Engine
-   Version: 2.4 (Interactive CLI, Matrix Rain, Modal Manager, Filter Engine)
+   Interactive CLI, Matrix Rain, Modal Manager, Filter Engine
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,10 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   const typewriterElement = document.getElementById('typewriter-text');
   const roles = [
-    "Penetration Tester & Ethical Hacker",
-    "Python Security Tool Developer",
-    "Network Defense & SOC Analyst",
-    "CTF Player & Vulnerability Researcher"
+    "Security Analyst (SOC, Splunk)",
+    "AI Automation Builder",
+    "Final-year IT Student @ Stamford",
+    "Future AI Security Engineer"
   ];
   let roleIndex = 0;
   let charIndex = 0;
@@ -198,84 +198,64 @@ document.addEventListener('DOMContentLoaded', () => {
   // 05. Project Technical Details Modal Data & Handlers
   // --------------------------------------------------------------------------
   const projectDetails = {
-    'pyshield': {
-      title: 'PyShield - Automated Vulnerability Scanner',
-      category: 'Security Tooling / Python Automation',
-      tech: ['Python 3', 'Scapy', 'Sockets', 'Multi-threading', 'CVE Map'],
-      summary: 'PyShield is a modular Python CLI framework developed for fast internal network discovery, port scanning, service banner grabbing, and basic vulnerability detection.',
+    'rag': {
+      title: 'AI Study Assistant (RAG)',
+      category: 'AI Capstone / Python',
+      tech: ['Python', 'RAG', 'LLM'],
+      summary: 'A study tool built on retrieval-augmented generation: it answers from the student\'s own course material instead of general knowledge.',
       features: [
-        'Multi-threaded port scanner scanning 1,000 common ports in under 5 seconds.',
-        'HTTP security header auditor (X-Frame-Options, CSP, HSTS verification).',
-        'Automatic CVE mapping against NVD databases for detected service banners.',
-        'Generates styled HTML & JSON security compliance audit reports.'
+        'Upload course files and notes as the knowledge base.',
+        'Ask questions, take quizzes and practise flashcards.',
+        'Every answer is grounded in the uploaded material, with sources shown.'
       ],
-      code: `def scan_port(target_ip, port):
-    try:
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.settimeout(0.5)
-        result = sock.connect_ex((target_ip, port))
-        if result == 0:
-            banner = grab_banner(sock)
-            return {"port": port, "state": "OPEN", "banner": banner}
-        sock.close()
-    except Exception as e:
-        return None`
+      link: 'https://github.com/HtetAungWai/StudyAssitant_RAG',
+      linkLabel: 'Visit GitHub Repo'
     },
-    'ad-lab': {
-      title: 'Active Directory Threat Hunting Homelab',
-      category: 'Defensive Security & Blue Team Operations',
-      tech: ['Windows Server 2022', 'Active Directory', 'Wazuh SIEM', 'Sysmon'],
-      summary: 'Custom virtualized Active Directory environment built to simulate real-world enterprise attack scenarios and tune telemetry rules.',
+    'font-detector': {
+      title: 'Burmese Font Detector',
+      category: 'NLP Tool / Python',
+      tech: ['Python', 'Jupyter', 'Excel'],
+      summary: 'Burmese text is written in two incompatible encodings, Zawgyi and Unicode. This tool tells them apart.',
       features: [
-        'Configured Domain Controller with AD DS, DNS, DHCP, and vulnerable Kerberos service accounts.',
-        'Deployed Sysmon with SwiftOnSecurity config to log process creation and LSASS memory access.',
-        'Created custom Wazuh rules to trigger high-severity alerts on Event ID 4768 (Kerberoasting) and 4624 (Pass-the-Hash).',
-        'Conducted simulated attacks using Mimikatz, Rubeus, and BloodHound to map attack paths.'
+        'Checks a single string of Burmese text.',
+        'Checks a whole Excel column at once.'
+      ],
+      link: 'https://github.com/HtetAungWai/Burmese_Font_Detector',
+      linkLabel: 'Visit GitHub Repo'
+    },
+    'tutorlearn': {
+      title: 'tutorlearnmm.com',
+      category: 'Client Project / Project Management',
+      tech: ['PHP Laravel', 'JavaScript', 'Project Management', 'QA Testing'],
+      summary: 'A live online tutoring LMS, similar to Preply, built for a client by a 4-person team that I led (Jan – Nov 2026).',
+      features: [
+        'Turned client requirements into tasks and assigned the work.',
+        'Tested the full set of LMS functions: user sign-in, lesson booking, attendance tracking and payments.',
+        'Delivered and launched the live platform.'
+      ],
+      link: 'https://tutorlearnmm.com',
+      linkLabel: 'Visit Live Site'
+    },
+    'ctf-workshop': {
+      title: 'Cybersecurity Awareness Workshop & CTF',
+      category: 'TechBridge Club / Teaching',
+      tech: ['CTF', 'Security Awareness', 'Teaching'],
+      summary: 'One of 6 TechBridge Club workshops I led in 8 months, which together reached 120+ participants.',
+      features: [
+        'Taught students how to recognise and avoid common security threats.',
+        'Finished with a hands-on Capture the Flag (CTF) challenge.'
       ]
     },
-    'bankvault': {
-      title: 'Web Application Security Assessment: BankVault',
-      category: 'Penetration Testing Audit Report',
-      tech: ['Burp Suite Professional', 'SQLMap', 'OWASP Top 10', 'CVSS 3.1'],
-      summary: 'Full offensive assessment conducted on a realistic banking application simulation, leading to the discovery of 3 critical vulnerabilities.',
+    'paper': {
+      title: 'Potential Solutions for Job Displacement by Artificial Intelligence',
+      category: 'Publication / First Author',
+      tech: ['AI & Society', 'Research'],
+      summary: 'Wai, H. A., Wiley, R., & Tantong, K. (2025). Phetchabun Rajabhat Journal, 27(2), 1–16. TCI Tier 2.',
       features: [
-        'Discovered Authentication Bypass via Time-based Blind SQL Injection on the login endpoint.',
-        'Identified Insecure Direct Object Reference (IDOR) allowing unauthorized account balance retrieval.',
-        'Provided actionable developer remediation guidelines and re-tested fixes to confirm security posture.'
-      ]
-    },
-    'packetpulse': {
-      title: 'PacketPulse - Real-time Network Anomaly Detector',
-      category: 'Network Security & Traffic Inspection',
-      tech: ['Python 3', 'Scapy', 'PCAP Parser', 'Rich Terminal UI'],
-      summary: 'Real-time packet inspection tool designed to detect anomalous traffic spikes, ARP spoofing attacks, and clear-text credential transmissions.',
-      features: [
-        'Real-time packet capturing on specific network interfaces.',
-        'Automatic ARP table monitoring to trigger rogue MAC address warnings.',
-        'Payload regex parser flagging unencrypted FTP, HTTP basic auth, and Telnet logins.'
-      ]
-    },
-    'htb-obscurity': {
-      title: 'HackTheBox Machine Walkthrough: Obscurity',
-      category: 'Offensive CTF Writeup',
-      tech: ['Linux Exploitation', 'Python Code Audit', 'Privilege Escalation'],
-      summary: 'Deep dive technical analysis of breaking into an Insane Linux machine on HackTheBox.',
-      features: [
-        'Source code audit of custom Python HTTP server to execute remote command injection.',
-        'Cracked custom XOR encryption key used by internal developer backup script.',
-        'Privilege escalation via race condition in root security monitoring process.'
-      ]
-    },
-    'docker-soc': {
-      title: 'Dockerized Security Operations Center (SOC) Stack',
-      category: 'Security Infrastructure',
-      tech: ['Docker Compose', 'Wazuh', 'Suricata IDS', 'Elasticsearch'],
-      summary: 'One-click deployment script using Docker Compose to launch a full SOC monitoring pipeline for lab networks.',
-      features: [
-        'Containerized Wazuh Indexer, Dashboard, and Manager for centralized log aggregation.',
-        'Integrated Suricata IDS sniffing interface traffic and piping alert signatures to Wazuh.',
-        'Pre-built Grafana dashboards for visual threat monitoring.'
-      ]
+        'Peer-reviewed journal article, written as first author.'
+      ],
+      link: 'https://so05.tci-thaijo.org/index.php/jpcru/article/view/280488/188749',
+      linkLabel: 'Read the Paper'
     }
   };
 
@@ -293,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="font-family:var(--font-code); font-size:0.85rem; color:var(--color-green); margin-bottom:1rem;">[ ${data.category} ]</div>
           <p style="color:var(--text-muted); margin-bottom:1.25rem;">${data.summary}</p>
           
-          <h4 style="font-family:var(--font-code); color:var(--text-main); margin-bottom:0.5rem;">Key Architecture & Findings:</h4>
+          <h4 style="font-family:var(--font-code); color:var(--text-main); margin-bottom:0.5rem;">Highlights:</h4>
           <ul style="margin-left:1.25rem; color:var(--text-muted); font-size:0.9rem; margin-bottom:1.5rem;">
             ${data.features.map(f => `<li style="margin-bottom:0.4rem;">${f}</li>`).join('')}
           </ul>
@@ -307,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${data.tech.map(t => `<span class="tag">${t}</span>`).join('')}
           </div>
           
-          <a href="https://github.com/HtetAungWai" target="_blank" class="cyber-btn sm primary"><i class="fa-brands fa-github"></i> Visit GitHub Repo</a>
+          ${data.link ? `<a href="${data.link}" target="_blank" class="cyber-btn sm primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> ${data.linkLabel}</a>` : ''}
         `;
         projectModal.classList.add('active');
       }
@@ -360,45 +340,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cliCommands = {
     'help': `Available System Commands:
-  <span class="highlight-cyan">whoami</span>      - Display operator summary
-  <span class="highlight-cyan">education</span>   - View academic & certification history
-  <span class="highlight-cyan">experience</span>  - Display work & security research trajectory
-  <span class="highlight-cyan">projects</span>    - List security tools & CTF writeups
-  <span class="highlight-cyan">skills</span>      - Output technical skill matrix
+  <span class="highlight-cyan">whoami</span>      - Display profile summary
+  <span class="highlight-cyan">education</span>   - View degrees & certifications
+  <span class="highlight-cyan">experience</span>  - Display work & leadership history
+  <span class="highlight-cyan">projects</span>    - List projects & research
+  <span class="highlight-cyan">skills</span>      - Output technical skills
   <span class="highlight-cyan">contact</span>     - View contact channels & social links
-  <span class="highlight-cyan">pgp</span>         - Show public encryption key block
   <span class="highlight-cyan">matrix</span>      - Toggle background matrix rain
   <span class="highlight-cyan">date</span>        - Output current system time
   <span class="highlight-cyan">clear</span>       - Clear console log
   <span class="highlight-cyan">sudo</span>        - Security administrative check`,
 
-    'whoami': `<span class="highlight-green">Htet Aung Wai</span> - Cybersecurity Enthusiast & Ethical Hacker.
-Specialties: Web PenTesting, Network Defense, Python Automation, CTF Analysis.
-Location: Myanmar / Global Remote.`,
+    'whoami': `<span class="highlight-green">Htet Aung Wai</span> - Former Level 2 Security Analyst, final-year IT student.
+Focus: SOC operations, Splunk, AI automation. Goal: AI Security Engineer.
+Location: Bangkok, Thailand. Seeking a Security Analyst internship from Feb 2027.`,
 
-    'education': `1. B.Sc. in Computer Science (Undergrad) - Focus on Networks & Security
-2. Certifications: CompTIA Security+ Path, TryHackMe Top 3%, PortSwigger Labs.`,
+    'education': `1. B.Sc. Information Technology - Stamford International University (2024 - Dec 2027 expected), GPA 4.00
+2. B.S. Computer Science - University of the People (2023 - 2026), GPA 3.86
+3. Certs: Google Cybersecurity, TryHackMe SOC Level 1 & Security Engineer, ISO/IEC 27001 Associate, LFS101 Linux, Claude Code in Action`,
 
-    'experience': `1. Cybersecurity Specialist & Security Researcher (Independent Lab, 2023 - Present)
-2. Junior Network & IT Security Assistant (2022 - 2023)
-3. Tech Community Contributor & CTF Walkthrough Writer (2021 - 2022)`,
+    'experience': `1. Level 2 Security Analyst - Kernellix, Yangon (Dec 2021 - Mar 2023)
+2. Project Manager & Team Lead - tutorlearnmm.com (Jan 2026 - Nov 2026)
+3. Founder & President - TechBridge Club, Stamford (Mar 2026 - Present)
+4. Data Annotator & Burmese Language Evaluator - Freelance (Jun 2026 - Sep 2026)`,
 
-    'projects': `Top Security Projects:
-  1. <span class="highlight-cyan">PyShield</span> - Automated Vulnerability & Port Scanner (Python)
-  2. <span class="highlight-cyan">Active Directory Lab</span> - Threat Hunting & Sysmon SIEM Setup
-  3. <span class="highlight-cyan">BankVault Audit</span> - Web Application Pentest Report
-  4. <span class="highlight-cyan">PacketPulse</span> - Network Traffic Anomaly Detector`,
+    'projects': `Projects & Research:
+  1. <span class="highlight-cyan">AI Study Assistant</span> - RAG study tool (Python)
+  2. <span class="highlight-cyan">Burmese Font Detector</span> - Zawgyi vs Unicode detection (Python)
+  3. <span class="highlight-cyan">tutorlearnmm.com</span> - Live tutoring LMS, project lead
+  4. <span class="highlight-cyan">Paper</span> - Potential Solutions for Job Displacement by AI (2025)`,
 
-    'skills': `Security Arsenal:
-  [Offensive] Burp Suite, Nmap, Metasploit, SQLi, XSS, OWASP Top 10
-  [Defensive] Wireshark, Wazuh SIEM, Suricata IDS, Linux Hardening
-  [Scripting] Python 3, Bash, PowerShell, Scapy, Sockets`,
+    'skills': `Skills:
+  [Security]    SOC monitoring, alert triage, Splunk, EDR, phishing & malware triage, ISO/IEC 27001
+  [AI]          RAG / LLM apps, n8n automation, Claude Code
+  [Programming] Python, JavaScript, HTML/CSS, SQL, Git/GitHub
+  [Systems]     Linux, Windows, networking fundamentals`,
 
-    'contact': `Email: htetaungwai.cyber@gmail.com
+    'contact': `Email: htetaungwai1994@gmail.com
 GitHub: https://github.com/HtetAungWai
-LinkedIn: https://linkedin.com`,
-
-    'pgp': `PGP Fingerprint: 4A92 B7C1 88E0 99DF 12B4 56F0 77E2 119A`,
+LinkedIn: https://www.linkedin.com/in/htet-aung-wai-54174523b/`,
 
     'date': `System UTC Time: ${new Date().toUTCString()}`,
 
@@ -492,10 +472,15 @@ LinkedIn: https://linkedin.com`,
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const subject = document.getElementById('subject').value;
+      const message = document.getElementById('message').value;
+      const body = `${message}\n\nFrom: ${name} (${email})`;
+      window.location.href = `mailto:htetaungwai1994@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       formStatus.style.color = 'var(--color-green)';
-      formStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> Encrypted payload transmitted successfully. Standby for response.';
-      contactForm.reset();
-      showToast('Message Transmitted!');
+      formStatus.innerHTML = '<i class="fa-solid fa-circle-check"></i> Your email app should open with the message ready to send.';
+      showToast('Opening your email app...');
     });
   }
 
